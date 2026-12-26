@@ -77,9 +77,7 @@ def build_events_core(cfg: dict, windows: list, get_lo) -> pd.DataFrame:
 
             trial_key = (sid, trial)
             if trial_key not in timelines:
-                timelines[trial_key] = trial_event_timeline(
-                    store, gk, interval
-                )
+                timelines[trial_key] = trial_event_timeline(store, gk, interval)
             timeline = timelines[trial_key]
             events = timeline[
                 timeline["timestamp"].between(
@@ -400,6 +398,7 @@ def window_features(
     dwell = dwell_fractions(wf_aoi, group_names)
     return {
         **kinematics(cfg, wf, ws, we, lo, w),
+        "n_fixations": len(wf),
         "aoi_transition_rate_hz": aoi_transition_rate(wf_aoi, w),
         "revisit_count": revisit_count(wf_aoi),
         "dwell_diff_interface_victim": dwell_diff(dwell, "Interface", "Victim"),
